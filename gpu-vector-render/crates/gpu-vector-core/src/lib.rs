@@ -1,16 +1,15 @@
 pub mod path;
-pub mod tessellation;
 pub mod shaders;
+pub mod tessellation;
 
-pub use glam::{Vec2, Mat3, Affine2};
-pub use kurbo::{Point as KurboPoint, CubicBez, QuadBez};
+pub use glam::{Affine2, Mat3, Vec2};
+pub use kurbo::{CubicBez, Point as KurboPoint, QuadBez};
+pub use path::{FillRule, Path, PathSegment, Shape};
+pub use tessellation::{TessellatedGeometry, Tessellator};
 
 // Re-export for convenience
 pub type Point = Vec2;
 pub type Transform = Affine2;
-
-pub use path::{Path, PathSegment, Shape, FillRule};
-pub use tessellation::{Tessellator, TessellatedGeometry};
 
 use bytemuck::{Pod, Zeroable};
 
@@ -22,7 +21,7 @@ use bytemuck::{Pod, Zeroable};
 #[derive(Debug, Clone, Copy, Pod, Zeroable)]
 pub struct Vertex {
     pub position: [f32; 2],
-    pub klm: [f32; 3],        // Loop-Blinn coordinates
+    pub klm: [f32; 3], // Loop-Blinn coordinates
     pub curve_type: u32,
     pub _padding: u32,
 }

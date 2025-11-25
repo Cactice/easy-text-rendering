@@ -52,10 +52,6 @@ impl UsvgConverter {
     }
 
     fn convert_path(&self, path: &usvg::Path, _parent_transform: Transform) -> Option<Shape> {
-        // if path.visibility != usvg::Visibility::Visible {
-        //     return None;
-        // }
-
         // Only handle fills for now
         if path.fill().is_none() {
             return None;

@@ -59,11 +59,9 @@ pub const STANDARD_INTERFACE: ShaderInterface = ShaderInterface {
             name: "curve_type",
         },
     ],
-    bind_groups: &[
-        BindGroupLayout {
-            binding: 0,
-            binding_type: BindingType::Uniform,
-            name: "uniforms",
-        },
-    ],
+    bind_groups: &[BindGroupLayout {
+        binding: 0,
+        binding_type: BindingType::Uniform,
+        name: "uniforms",
+    }],
 };

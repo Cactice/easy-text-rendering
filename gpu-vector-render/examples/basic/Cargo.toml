@@ -11,5 +11,5 @@ wgpu = "22.0"
 winit = "0.29"
 env_logger = "0.11"
 pollster = "0.3"
-usvg = { version = "0.41", features = ["text"] }
+usvg = { version = "0.45", features = ["text"] }
 fontdb = "0.23.0"

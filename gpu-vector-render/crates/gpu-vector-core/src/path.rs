@@ -1,6 +1,6 @@
-use smallvec::SmallVec;
-use glam::{Vec2, Affine2};
+use glam::{Affine2, Vec2};
 use kurbo::{CubicBez, QuadBez, Rect, Shape as KurboShape};
+use smallvec::SmallVec;
 
 pub type Point = Vec2;
 pub type Transform = Affine2;
@@ -39,18 +39,18 @@ impl Path {
                 PathSegment::CubicTo(cubic) => {
                     for el in cubic.path_elements(tolerance) {
                         if let kurbo::PathEl::LineTo(p) = el {
-                            flattened.segments.push(
-                                PathSegment::LineTo(Vec2::new(p.x as f32, p.y as f32))
-                            );
+                            flattened
+                                .segments
+                                .push(PathSegment::LineTo(Vec2::new(p.x as f32, p.y as f32)));
                         }
                     }
                 }
                 PathSegment::QuadTo(quad) => {
                     for el in quad.path_elements(tolerance) {
                         if let kurbo::PathEl::LineTo(p) = el {
-                            flattened.segments.push(
-                                PathSegment::LineTo(Vec2::new(p.x as f32, p.y as f32))
-                            );
+                            flattened
+                                .segments
+                                .push(PathSegment::LineTo(Vec2::new(p.x as f32, p.y as f32)));
                         }
                     }
                 }
@@ -68,10 +68,7 @@ impl Path {
                 PathSegment::CubicTo(c) => c.bounding_box(),
                 PathSegment::QuadTo(q) => q.bounding_box(),
                 PathSegment::LineTo(p) => {
-                    Rect::from_points(
-                        (p.x as f64, p.y as f64),
-                        (p.x as f64, p.y as f64)
-                    )
+                    Rect::from_points((p.x as f64, p.y as f64), (p.x as f64, p.y as f64))
                 }
                 _ => continue,
             };

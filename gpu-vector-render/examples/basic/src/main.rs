@@ -65,16 +65,14 @@ fn main() {
             <text x="50" y="55" font-family="Arial Unicode MS" font-size="20" fill="white" text-anchor="middle">Hello</text>
         </svg>
     "#;
-    let options = usvg::Options::default();
-    let tree = usvg::Tree::from_str(svg_data, &options, &fontdb).unwrap();
+    let mut options = usvg::Options::default();
+    options.fontdb = Arc::new(fontdb);
+    let tree = usvg::Tree::from_str(svg_data, &options).unwrap();
     let converter = UsvgConverter::new();
     let shapes = converter.convert_tree(&tree);
     println!("Converted {} shapes", shapes.len());
     for (i, shape) in shapes.iter().enumerate() {
         println!("Shape {}: {} segments", i, shape.path.segments.len());
-        for segment in &shape.path.segments {
-            println!("  {:?}", segment);
-        }
     }
 
     let tessellator = Tessellator::new();
@@ -140,17 +138,9 @@ fn main() {
                                 [0.0, 0.0, 1.0, 0.0],
                                 [-1.0, 1.0, 0.0, 1.0],
                             ],
-                            color: [1.0, 1.0, 1.0, 1.0], // White
+                            color: [1.0, 0.0, 0.0, 1.0], // Hardcoded color for now
                         };
-                        pipeline.render(
-                            &device,
-                            &queue,
-                            &view,
-                            config.width,
-                            config.height,
-                            buffers,
-                            uniforms,
-                        );
+                        pipeline.render(&device, &queue, &view, buffers, uniforms);
                     }
 
                     output.present();

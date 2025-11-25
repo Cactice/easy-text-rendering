@@ -23,7 +23,7 @@ impl Tessellator {
         let mut indices = Vec::new();
 
         // Simple anchor strategy: use the first point of the path or (0,0)
-        let mut anchor = if let Some(PathSegment::MoveTo(p)) = path.segments.first() {
+        let anchor = if let Some(PathSegment::MoveTo(p)) = path.segments.first() {
             *p
         } else {
             Point::new(0.0, 0.0)
@@ -36,7 +36,6 @@ impl Tessellator {
             match segment {
                 PathSegment::MoveTo(p) => {
                     current_pos = *p;
-                    anchor = *p;
                 }
                 PathSegment::LineTo(p) => {
                     // Triangle fan for the fill
