@@ -1,0 +1,10 @@
+[package]
+name = "gpu-vector-usvg"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gpu-vector-core = { path = "../gpu-vector-core" }
+usvg = { version = "0.41", features = ["text"] }
+smallvec = "1.13"
+glam = "0.29"

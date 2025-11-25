@@ -1,0 +1,13 @@
+[package]
+name = "gpu-vector-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+glam = "0.29"
+kurbo = "0.11"
+bytemuck = { version = "1.18", features = ["derive"] }
+smallvec = "1.13"
+
+[dev-dependencies]
+approx = "0.5"

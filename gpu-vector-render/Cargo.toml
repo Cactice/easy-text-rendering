@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "crates/gpu-vector-core",
+    "crates/gpu-vector-usvg",
+    "crates/gpu-vector-wgpu",
+    "examples/basic",
+]
+resolver = "2"
