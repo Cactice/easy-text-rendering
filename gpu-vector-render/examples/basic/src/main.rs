@@ -1,12 +1,6 @@
-use gpu_vector_core::Tessellator;
-use gpu_vector_usvg::UsvgConverter;
 use gpu_vector_wgpu::{Uniforms, VectorRenderPipeline};
 use std::sync::Arc;
-use winit::{
-    event::*,
-    event_loop::{ControlFlow, EventLoop},
-    window::WindowBuilder,
-};
+use winit::{event::*, event_loop::EventLoop, window::WindowBuilder};
 
 fn main() {
     env_logger::init();
@@ -67,8 +61,7 @@ fn main() {
     "#;
     let options = usvg::Options::default();
     let tree = usvg::Tree::from_str(svg_data, &options, &fontdb).unwrap();
-    let converter = UsvgConverter::new();
-    let shapes = converter.convert_tree(&tree);
+    let shapes = gpu_vector_usvg::convert_tree(&tree);
     println!("Converted {} shapes", shapes.len());
     for (i, shape) in shapes.iter().enumerate() {
         println!("Shape {}: {} segments", i, shape.path.segments.len());
@@ -77,10 +70,9 @@ fn main() {
         }
     }
 
-    let tessellator = Tessellator::new();
     let geometries: Vec<_> = shapes
         .iter()
-        .map(|s| tessellator.tessellate(&s.path))
+        .map(|s| gpu_vector_core::tessellate_path(&s.path))
         .collect();
 
     let pipeline = VectorRenderPipeline::new(&device, surface_format);
@@ -132,7 +124,7 @@ fn main() {
                     }
                     queue.submit(std::iter::once(encoder.finish()));
 
-                    for (i, buffers) in gpu_geometries.iter().enumerate() {
+                    for (_i, buffers) in gpu_geometries.iter().enumerate() {
                         let uniforms = Uniforms {
                             transform: [
                                 [0.02, 0.0, 0.0, 0.0],

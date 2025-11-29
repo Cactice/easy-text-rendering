@@ -4,16 +4,8 @@ struct VertexOutput {
     @location(1) @interpolate(flat) curve_type: u32,
 }
 
-struct Uniforms {
-    transform: mat4x4<f32>,
-    color: vec4<f32>,
-}
-
-@group(0) @binding(0)
-var<uniform> uniforms: Uniforms;
-
 @fragment
-fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
+fn fs_main(in: VertexOutput, @builtin(front_facing) is_front: bool) -> @location(0) vec4<f32> {
     var inside = false;
 
     let k = in.klm.x;
@@ -26,7 +18,6 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
         }
         case 1u: { // Quadratic curve
             // Quadratic curve: x^2 - y < 0
-            // k = x, l = y
             if (k * k - l < 0.0) {
                 inside = true;
             }
@@ -44,9 +35,9 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     }
 
     if (inside) {
-        // Accumulate winding number (additive blending)
-        // For debug visibility, return the full color
-        return uniforms.color;
+        // Output +1 for front faces, -1 for back faces
+        let val = select(-1.0, 1.0, is_front);
+        return vec4<f32>(val, 0.0, 0.0, 1.0);
     } else {
         discard;
     }
